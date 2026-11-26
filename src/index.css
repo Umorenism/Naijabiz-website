@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Akwa Ibom brand palette — the only colours used on the page */
+@theme {
+  --color-brand-green: #006B3F;
+  --color-brand-orange: #FF7A00;
+  --color-brand-grey: #F6F8F6;
+  --color-brand-gold: #FFC107;
+  --color-brand-ink: #0F1F16;
+  --color-brand-red: #D92D20;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-white font-sans text-brand-ink antialiased;
+}
+
+/* Keep anchored sections clear of the sticky header */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    line-height: 1.2;
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover {
+    filter: brightness(1.06);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:focus-visible {
+    outline: 3px solid var(--color-brand-gold);
+    outline-offset: 2px;
+  }
+  /* Ibom Orange CTAs use dark text for readable contrast */
+  .btn-orange {
+    background: var(--color-brand-orange);
+    color: var(--color-brand-ink);
+  }
+  .btn-green {
+    background: var(--color-brand-green);
+    color: #ffffff;
+  }
+  .btn-white {
+    background: #ffffff;
+    color: var(--color-brand-green);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    border-radius: 0.875rem;
+    border: 1.5px solid color-mix(in srgb, var(--color-brand-ink) 18%, transparent);
+    background: #ffffff;
+    color: var(--color-brand-ink);
+    font-size: 1rem;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brand-green);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-green) 25%, transparent);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-brand-red);
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .error {
+    margin-top: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-brand-red);
+  }
+}
